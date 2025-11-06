@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minha Loja — Checkout</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Minha Loja</h1>
+    <button id="admin-open-btn" class="admin-btn" title="Clique 5x no título para editar (oculto)">Admin</button>
+  </header>
+
+  <main>
+    <section id="product">
+      <h2>Camiseta Exemplo</h2>
+      <p>R$ 59,90</p>
+      <button id="buy-btn">Finalizar Compra</button>
+    </section>
+
+    <section id="checkout" class="hidden">
+      <h2>Escolha a forma de pagamento</h2>
+      <div id="payment-options"></div>
+      <div id="payment-details"></div>
+      <div class="actions">
+        <button id="back-btn">Voltar</button>
+        <button id="confirm-btn" class="primary">Confirmar pedido</button>
+      </div>
+    </section>
+  
+  <!-- Payment modal shown AFTER purchase -->
+  <div id="payment-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Escolha a forma de pagamento</h2>
+      <div id="payment-options-modal"></div>
+      <div id="payment-details-modal"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button id="payment-close-btn">Fechar</button>
+      </div>
+    </div>
+  </div>
+    </main>
+
+  <!-- Admin modal / panel -->
+  <div id="admin-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Painel de Pagamentos (até 3)</h2>
+      <p class="hint">Somente local (sem servidor). Senha padrão: <code>admin123</code>. Você pode alterar a senha no código.</p>
+      <div id="methods-list"></div>
+      <hr>
+      <div class="admin-actions">
+        <button id="admin-save-btn" class="primary">Salvar alterações</button>
+        <button id="admin-close-btn">Fechar</button>
+        <button id="admin-reset-btn" class="danger">Resetar para defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple file input for proofs (demo only, not uploaded to a server) -->
+  <input type="file" id="proof-input" class="hidden" accept="image/*,application/pdf" />
+
+  <script src="app.js"></script>
+</body>
+</html>
